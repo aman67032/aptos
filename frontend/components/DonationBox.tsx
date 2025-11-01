@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react'
 import { useWallet } from '@/contexts/WalletContext'
 import { donate, getTotal, initialize, isInitialized } from '@/lib/aptos'
 import { Account } from '@aptos-labs/ts-sdk'
-import { MODULE_ADDRESS } from '@/lib/config'
+import { MODULE_ADDRESS, MODULE_NAME } from '@/lib/config'
 
 export default function DonationBox() {
   const { account } = useWallet()
@@ -98,7 +98,7 @@ export default function DonationBox() {
       // Use Petra wallet's transaction API
       const transaction = {
         type: 'entry_function_payload',
-        function: `${MODULE_ADDRESS}::donation::donate`,
+        function: `${MODULE_ADDRESS}::${MODULE_NAME}::donate`,
         typeArguments: [],
         arguments: [amountInOctas.toString()],
       }
